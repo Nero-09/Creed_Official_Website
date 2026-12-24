@@ -1,19 +1,33 @@
 .hero {
-  min-height: max(34rem, calc(100vh - 100px));
+  min-height: max(34rem, 100vh);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   gap: 4rem;
-  padding: 7.5rem 13.5vw 3rem;
+  padding: 8rem 8vw 4rem;
+  overflow: hidden;
   background: #CFCFCF;
   color: #1b1c1e;
   font-family: 'Inter', sans-serif;
 }
-.hero-line { font-size: clamp(1.4rem, 1.5vw, 2rem); line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; }
-.hero-badge { text-align: right; font-size: 0.9rem; margin-bottom: 1.5rem; }
-.hero-word { position: relative; }
-.hero-word text { font-family: 'Inter', sans-serif; font-size: 320px; font-weight: 600; letter-spacing: -0.05em; fill: #1b1c1e; }
+.hero-word { display: block; width: 100%; height: auto; overflow: visible; }
+.hero-word text { font-family: 'Inter', sans-serif; font-size: 320px; font-weight: 700; letter-spacing: -0.05em; fill: #1b1c1e; }
+
+/* white outline makes it look like it cuts through the letters */
+.hero-slash {
+  fill: #EE211B;
+  stroke: #fff;
+  stroke-width: 6;
+  animation: slash 0.9s 0.3s ease-out both;
+}
+@keyframes slash {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
 
 @media (max-width: 700px) {
-  .hero { min-height: 0; padding: 7rem 1.25rem 2rem; gap: 8rem; }
+  .hero { min-height: 0; padding: 7rem 1.25rem 3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slash { animation: none; }
 }
