@@ -1,4 +1,4 @@
-import "./footer.css";
+import './footer.css';
 import {
   FaWhatsapp,
   FaInstagram,
@@ -20,8 +20,7 @@ export default function Footer() {
           <span className="footer-heading">Explore</span>
           <a href="#hero">Home</a>
           <a href="#services">Services</a>
-          {/* <a href="#">Our Work</a> */}
-          <a href="#contact">Contact</a>
+                    <a href="#contact">Contact</a>
         </div>
 
         <div className="footer-contact">
