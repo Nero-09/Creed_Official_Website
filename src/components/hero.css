@@ -1,43 +1,53 @@
 .hero {
-  min-height: max(34rem, 100vh);
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 4rem;
-  padding: 8rem 8vw 4rem;
+  padding: 6rem 8vw 3rem;
   overflow: hidden;
   background: #CFCFCF;
   color: #1b1c1e;
   font-family: 'Inter', sans-serif;
 }
-.hero-word { display: block; width: 100%; height: auto; overflow: visible; }
-.hero-word text { font-family: 'Inter', sans-serif; font-size: 320px; font-weight: 700; letter-spacing: -0.05em; fill: #1b1c1e; }
 
-/* white outline makes it look like it cuts through the letters */
+.hero-word {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.hero-word text {
+  font-family: 'Inter', sans-serif;
+  font-size: 320px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  fill: #1b1c1e;
+}
+
+/* the outline matches the background, so it looks like a cut */
 .hero-slash {
   fill: #EE211B;
-  stroke: #fff;
+  stroke: #FFF;
   stroke-width: 6;
   animation: slash 0.9s 0.3s ease-out both;
 }
+
 @keyframes slash {
   from { clip-path: inset(0 100% 0 0); }
   to   { clip-path: inset(0 0 0 0); }
 }
 
 @media (max-width: 700px) {
-  .hero {
-    min-height: 100vh;
-    min-height: 100svh; /* fits phone screens with the browser bar showing */
-    gap: 2.5rem;
-    padding: 6rem 1.25rem 3rem;
+  .hero { padding: 5rem 1.5rem 2rem; }
+
+  .hero-word text {
+    font-weight: 600;   /* thinner letters, more room inside them */
+    letter-spacing: 0;
   }
 
-  /* make CREED taller so it doesn't look tiny on a narrow screen */
-  .hero-word {
-    transform: scaleY(1.6);
-    margin: 3rem 0;
-  }
+  .hero-slash { stroke-width: 10; }  /* a clearer gap around the slash */
 }
 
 @media (prefers-reduced-motion: reduce) {
