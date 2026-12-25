@@ -1,16 +1,35 @@
-import './hero.css'
+import "./hero.css";
+
+const services = ["Content", "Social media", "Paid ads", "Web Development"];
 
 export default function Hero() {
   return (
-    <section className="hero" id="hero">
-   
+    <section className="hero">
+      <header className="hero-nav"></header>
 
-      <svg className="hero-word" viewBox="0 0 1000 250">
-        <title>Creed</title>
-        <text x="0" y="235" textLength="1000" lengthAdjust="spacingAndGlyphs">Creed</text>
-        {/* the red slash from the logo: pointed at both ends, thick in the middle */}
-        <polygon className="hero-slash" points="-30,262 470,112 1030,-22 530,138" />
-      </svg>
+      <div className="hero-body">
+        <h1>
+          Make people
+          <br />
+          stop scrolling
+        </h1>
+        <p>
+          Creed is a social media marketing agency helping small brands
+          get seen and remembered.
+        </p>
+      </div>
+
+      <div className="hero-band">
+        <div className="hero-track">
+          {[0, 1].map((copy) => (
+            <ul key={copy} aria-hidden={copy === 1}>
+              {services.map((service) => (
+                <li key={service}>{service}</li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
     </section>
-  )
+  );
 }

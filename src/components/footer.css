@@ -19,7 +19,7 @@
 
 .footer-brand h3 {
   font-size: 1.6rem;
-  color: #fff;
+  color: #CFCFCF;
   margin: 0 0 0.8rem;
   letter-spacing: 0.02em;
 }
@@ -37,7 +37,7 @@
   font-size: 0.7rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #EE211B;
+  color: #CFCFCF;
   font-weight: 700;
   margin-bottom: 1.2rem;
 }
@@ -60,7 +60,7 @@
 
 .footer-links a:hover,
 .footer-contact a:hover {
-  color: #EE211B;
+  color: #CFCFCF;
 }
 
 .footer-icons {
@@ -81,7 +81,7 @@
 }
 
 .footer-icons a:hover {
-  background-color: #EE211B;
+  background-color: #CFCFCF;
   color: #fff;
   transform: translateY(-3px);
 }

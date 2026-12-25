@@ -1,55 +1,100 @@
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;600&display=swap");
+
 .hero {
-  min-height: 100vh;
+  --blue: #1a1a1a;
+  --pink: #ffc2d9;
+  --white: #CFCFCF;
+
   min-height: 100svh;
   display: flex;
   flex-direction: column;
+  background: var(--blue);
+  color: var(--white);
+  font-family: "Work Sans", sans-serif;
+}
+
+.hero-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   justify-content: center;
-  padding: 6rem 8vw 3rem;
-  overflow: hidden;
-  background: #CFCFCF;
-  color: #1b1c1e;
-  font-family: 'Inter', sans-serif;
+  padding: 2rem 4vw;
 }
 
-.hero-word {
-  display: block;
+.hero h1 {
+  margin: 0;
+  font-family: "Anton", sans-serif;
+  font-weight: 400;
+  font-size: clamp(3.5rem, 13vw, 14rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.hero p {
+  max-width: 32ch;
+  margin: 2rem 0 0;
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+/* ===== SCROLLING BAND ===== */
+
+.hero-band {
   width: 100%;
-  height: auto;
-  overflow: visible;
+  overflow: hidden;
+  padding: 1.5rem 0;
+  background: #CFCFCF;
+  color: var(--blue);
+  font-family: "Anton", sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
 }
 
-.hero-word text {
-  font-family: 'Inter', sans-serif;
-  font-size: 320px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  fill: #1b1c1e;
+.hero-track {
+  display: flex;
+  width: max-content;
+  animation: hero-scroll 20s linear infinite;
 }
 
-/* the outline matches the background, so it looks like a cut */
-.hero-slash {
-  fill: #EE211B;
-  stroke: #FFF;
-  stroke-width: 6;
-  animation: slash 0.9s 0.3s ease-out both;
+.hero-track ul {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: space-around;
+  min-width: 100vw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-@keyframes slash {
-  from { clip-path: inset(0 100% 0 0); }
-  to   { clip-path: inset(0 0 0 0); }
+.hero-track li {
+  white-space: nowrap;
+  padding: 0 1.5rem;
 }
 
-@media (max-width: 700px) {
-  .hero { padding: 5rem 1.5rem 2rem; }
+@keyframes hero-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
 
-  .hero-word text {
-    font-weight: 600;   /* thinner letters, more room inside them */
-    letter-spacing: 0;
+/* ===== MOBILE ===== */
+
+@media (max-width: 600px) {
+  .hero p {
+    font-size: 1rem;
   }
 
-  .hero-slash { stroke-width: 10; }  /* a clearer gap around the slash */
-}
+  .hero-band {
+    padding: 1rem 0;
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-slash { animation: none; }
+  .hero-track {
+    animation-duration: 14s;
+  }
+
+  .hero-track li {
+    padding: 0 0.75rem;
+  }
 }
