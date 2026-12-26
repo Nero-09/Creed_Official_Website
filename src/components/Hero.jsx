@@ -1,6 +1,6 @@
 import "./hero.css";
 
-const services = ["Content", "Social media", "Paid ads", "Web Development"];
+const services = ["Content", "Social media","Videography/Photography", "Web Development"];
 
 export default function Hero() {
   return (
@@ -9,13 +9,12 @@ export default function Hero() {
 
       <div className="hero-body">
         <h1>
-          Make people
+          Let's tell 
           <br />
-          stop scrolling
+          your story right.
         </h1>
         <p>
-          Creed is a social media marketing agency helping small brands
-          get seen and remembered.
+          <b>Creed:</b> Your business has a story. Let's tell it together.
         </p>
       </div>
 
